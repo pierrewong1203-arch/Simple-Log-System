@@ -1,0 +1,59 @@
+if True: #write log module
+    import os
+    import time
+    import subprocess
+    from datetime import datetime
+
+    LOG_LEVELS = ['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL']
+    START_TIME = f'{datetime.now().strftime("%d%m%Y")}_{datetime.now().strftime("%H%M%S.%f")}'
+
+    #Create a log file with the current date and time as the name
+    with open(f'{START_TIME}.txt', 'w', encoding='utf-8') as f:
+        f.write(f'''
+==================================================
+Log of A programm start at {datetime.now().strftime("%d/%m/%Y")} {datetime.now().strftime("%H:%M:%S.%f")}
+==================================================
+''')
+
+    #Empty line
+    #with open(f'{start_time}.txt', 'a', encoding='utf-8') as f:
+    #    f.write("\n")
+
+    #Open the log file in a new cmd window using powershell
+    subprocess.Popen(
+        f'start cmd /k "powershell -Command Get-Content {START_TIME}.txt -Wait"',
+        shell=True
+    )
+
+    #Make write log finction
+    def writelog(item, level = "1"):
+        time_now = f'{datetime.now().strftime("%d/%m/%Y")} {datetime.now().strftime("%H:%M:%S.%f")}'
+        if level != "0" and level !="1" and level !="2" and level !="3" and level !="4":
+            with open(f'{START_TIME}.txt', 'a', encoding='utf-8') as f:
+                f.write(f"[{time_now}] [{level}] {item}\n")
+        else:
+            with open(f'{START_TIME}.txt', 'a', encoding='utf-8') as f:
+                f.write(f"[{time_now}] [{LOG_LEVELS[int(level)]}] {item}\n")
+
+    #Test #All msg / functions below are commented out, not in use
+    #time.sleep(1)
+    #print("This is a debug message")
+    #writelog("This is a debug message", "0")
+    #time.sleep(1)
+    #print("This is an info message")
+    #writelog("This is an info message", "1")
+    #time.sleep(1)
+    #print("This is a warning message")
+    #writelog("This is a warning message", "2")
+    #time.sleep(1)
+    #print("This is an error message")
+    #writelog("This is an error message", "3")
+    #time.sleep(1)
+    #print("This is a critical message")
+    #writelog("This is a critical message", "4")
+    #time.sleep(1)
+    #print("This is a custom log message with a custom level")
+    #writelog("This is a custom log message with a custom level", "WTF")
+
+    #v5.0.0
+    #code by Pierre Wong
